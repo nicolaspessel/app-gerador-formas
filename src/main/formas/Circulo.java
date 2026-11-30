@@ -1,13 +1,14 @@
 package main.formas;
 
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Graphics;
 
 public class Circulo extends Forma {
     private final int raio;
 
     public Circulo(int x, int y, int raio, Color cor) {
         super(x, y, cor);
-        this.raio = raio;
+        this.raio = validarPositivo(raio, "raio");
     }
 
     public int getRaio() {
@@ -15,8 +16,18 @@ public class Circulo extends Forma {
     }
 
     @Override
+    public String getNome() {
+        return "Círculo";
+    }
+
+    @Override
     public double calcularArea() {
         return Math.PI * raio * raio;
+    }
+
+    @Override
+    public double calcularPerimetro() {
+        return 2 * Math.PI * raio;
     }
 
     @Override

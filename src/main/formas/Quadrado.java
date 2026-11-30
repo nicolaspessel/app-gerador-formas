@@ -8,7 +8,7 @@ public class Quadrado extends Forma {
 
     public Quadrado(int x, int y, int lado, Color cor) {
         super(x, y, cor);
-        this.lado = lado;
+        this.lado = validarPositivo(lado, "lado");
     }
 
     public int getLado() {
@@ -16,8 +16,18 @@ public class Quadrado extends Forma {
     }
 
     @Override
+    public String getNome() {
+        return "Quadrado";
+    }
+
+    @Override
     public double calcularArea() {
         return (double) lado * lado;
+    }
+
+    @Override
+    public double calcularPerimetro() {
+        return 4.0 * lado;
     }
 
     @Override
